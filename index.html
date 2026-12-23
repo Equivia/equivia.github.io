@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Quitar esta línea al lanzar la app: mientras esté en pruebas, la web no sale en los buscadores. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Finvia · Tus finanzas. Solo tuyas.</title>
+<meta name="description" content="Controla gastos, presupuestos, ahorro y deudas desde el móvil. Sin registro, sin anuncios y sin conectar tu banco.">
+<meta property="og:title" content="Finvia · Tus finanzas. Solo tuyas.">
+<meta property="og:description" content="Controla gastos, presupuestos y ahorro. Sin registro, sin anuncios y sin conectar tu banco.">
+<link rel="icon" href="icono.png">
+<meta name="theme-color" content="#dfe9fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="#inicio"><img src="icono.png" alt="" width="40" height="40">Finvia</a>
+  <details class="menu">
+    <summary aria-label="Menú"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+    <nav aria-label="Secciones"><a href="#video">Vídeo</a><a href="#funciones">Funciones</a><a href="#planes">Planes</a><a href="#descarga">Descargar</a><a href="#opinar">Opinar</a></nav>
+  </details>
+</header>
+<main id="inicio">
+  <section class="portada">
+    <div class="titular">
+      <p class="pastilla"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M10 20V9M15 20V5M20 20v-9" stroke-width="3"/></svg>Gestión financiera personal</p>
+      <h1>Tus finanzas. Solo&nbsp;tuyas.</h1>
+      <p class="entrada">Finvia te dice cuánto tienes, en qué se va y cuánto te quedará a fin de mes. Sin registro, sin anuncios y sin conectar tu banco.</p>
+    </div>
+    <div class="acciones">
+      <a class="boton" href="#descarga"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg><span>Descargar para&nbsp;Android</span></a>
+      <a class="boton segundo" href="#video"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Ver el vídeo</span></a>
+      <p class="suave">Gratis. Versión de prueba para Android.</p>
+    </div>
+    <picture class="pantalla"><source srcset="img/inicio-oscuro.webp" media="(prefers-color-scheme: dark)"><img src="img/inicio-claro.webp" alt="Pantalla de inicio de Finvia con el saldo actual, el previsto a fin de mes y el resumen de ingresos y gastos" width="720" height="1561"></picture>
+  </section>
+
+  <ul class="cristal garantias">
+    <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1.5a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5V21"/></svg>Sin registro</li>
+    <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5zM5.5 10v7M10 10v7M14 10v7M18.5 10v7M3 20.5h18"/></svg>Sin conectar tu banco</li>
+    <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.5l7 4V6l-7 4zM18 9.5a4 4 0 0 1 0 5M4 4l16 16"/></svg>Sin anuncios</li>
+    <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5M12 14.5v2"/></svg>Cifrado local</li>
+  </ul>
+
+  <section id="video" class="cristal video">
+    <h2>Míralo en 42 segundos</h2>
+    <p>Cómo se apunta un gasto, cómo se sigue un presupuesto y qué pasa con tus datos.</p>
+    <div class="reproductor">
+      <video id="pelicula" controls playsinline preload="none" poster="img/video-portada.webp" width="1280" height="720" aria-label="Vídeo sin sonido que enseña las pantallas principales de Finvia"><source src="video.mp4" type="video/mp4"></video>
+      <button id="reproducir" type="button" aria-label="Reproducir el vídeo" hidden><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
+    </div>
+  </section>
+
+  <section id="funciones" class="funciones">
+    <article class="cristal">
+      <div>
+        <h2>Menos sorpresas a fin de mes</h2>
+        <p>Apunta un gasto en segundos y deja programados el alquiler, los recibos y la nómina.</p>
+        <ul class="marcas"><li>Saldo previsto a fin de mes</li><li>Pagos mensuales y a plazos</li><li>Aviso si una cuenta va a quedarse en negativo</li></ul>
+      </div>
+      <picture class="pantalla"><source srcset="img/guardado-oscuro.webp" media="(prefers-color-scheme: dark)"><img src="img/guardado-claro.webp" alt="Agenda de Finvia con los gastos de hoy y los pagos de los próximos días" width="720" height="1561" loading="lazy"></picture>
+    </article>
+    <article class="cristal alreves">
+      <div>
+        <h2>Pones tú los topes</h2>
+        <p>Decide cuánto quieres gastar en comida, ocio o compras y mira lo que te queda.</p>
+        <ul class="marcas"><li>Avisos al llegar al 80 % y al 100 %</li><li>Comparación con el mes anterior</li><li>Informes de cada mes</li></ul>
+      </div>
+      <picture class="pantalla"><source srcset="img/presupuestos-oscuro.webp" media="(prefers-color-scheme: dark)"><img src="img/presupuestos-claro.webp" alt="Presupuestos de Finvia por categoría con lo gastado y lo que queda" width="720" height="1561" loading="lazy"></picture>
+    </article>
+    <details class="cristal">
+      <summary><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="3.5"/><path d="m11 13 9-9m-3.5 0H20v3.5"/></svg>Ahorras con un plan</summary>
+      <div class="abierto">
+        <div>
+          <p>Pon un objetivo y una fecha. Finvia calcula cuánto tienes que apartar cada mes.</p>
+          <ul class="marcas"><li>Metas con su progreso</li><li>Retos, como el de las 52 semanas</li></ul>
+        </div>
+        <picture class="pantalla"><source srcset="img/metas-oscuro.webp" media="(prefers-color-scheme: dark)"><img src="img/metas-claro.webp" alt="Metas de ahorro de Finvia con el progreso de un viaje y un colchón de emergencia" width="720" height="1561" loading="lazy"></picture>
+      </div>
+    </details>
+    <details class="cristal">
+      <summary><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg>Lo tienes todo junto</summary>
+      <div class="abierto">
+        <div>
+          <p>Cuentas, efectivo, deudas y fondos en la misma app, aunque sean de bancos distintos.</p>
+          <ul class="marcas"><li>Lo que debes y lo que te deben</li><li>Fondos con su ganancia, que actualizas a mano</li><li>Importación de extractos del banco (beta)</li></ul>
+        </div>
+        <picture class="pantalla"><source srcset="img/inversiones-oscuro.webp" media="(prefers-color-scheme: dark)"><img src="img/inversiones-claro.webp" alt="Pantalla de inversiones de Finvia con el valor de dos fondos y su ganancia" width="720" height="1561" loading="lazy"></picture>
+      </div>
+    </details>
+    <details class="cristal" id="privacidad">
+      <summary><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Lo que apuntas se queda en tu móvil</summary>
+      <dl class="abierto">
+        <div><dt>Sin cuenta ni registro</dt><dd>Abres la app y empiezas. No te pedimos el correo ni el teléfono.</dd></div>
+        <div><dt>Sin conectar tu banco</dt><dd>Finvia nunca te pide las claves. Apuntas tú los movimientos o importas un extracto.</dd></div>
+        <div><dt>Sin anuncios ni rastreadores</dt><dd>La app no analiza lo que haces ni vende tus datos.</dd></div>
+        <div><dt>Cifrado para todos</dt><dd>Tus finanzas y tus copias van cifradas también en el plan gratuito. Puedes bloquear la app con PIN o huella.</dd></div>
+      </dl>
+    </details>
+  </section>
+
+  <section id="planes" class="cristal planes">
+    <h2>Empieza gratis</h2>
+    <p>Durante las pruebas tienes todas las funciones sin pagar. Plus y Founder aún no se pueden contratar; estos son los precios previstos.</p>
+    <div class="columnas">
+      <article class="cristal">
+        <h3>Basic</h3>
+        <p class="precio">Gratis</p>
+        <ul class="marcas"><li>3 cuentas y 2 metas</li><li>Presupuestos, deudas e informes</li><li>Copias cifradas en el móvil</li></ul>
+      </article>
+      <article class="cristal">
+        <h3>Plus</h3>
+        <p class="precio">1,29 € <span>/ mes</span></p>
+        <p class="suave">o 11,99 € al año</p>
+        <ul class="marcas"><li>Cuentas, metas y categorías sin límite</li><li>Copias automáticas en Drive o OneDrive</li><li>Fotos de tickets, PDF y Excel</li></ul>
+      </article>
+      <article class="cristal fundador">
+        <h3><span>Founder</span></h3>
+        <p class="precio">0,49 € <span>/ mes</span></p>
+        <p class="suave">o 4,99 € al año</p>
+        <ul class="marcas"><li>Todo lo de Plus</li><li>Para los 1.000 primeros suscriptores</li><li>Mismo precio mientras sigas suscrito</li><li>Insignia numerada</li></ul>
+      </article>
+    </div>
+    <a class="boton centrado" href="#descarga"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg><span>Descargar Finvia</span></a>
+    <p class="suave centro">Gratis. Versión de prueba para Android.</p>
+  </section>
+
+  <section id="descarga" class="cristal descarga">
+    <h2>Descarga Finvia</h2>
+    <div class="dos">
+      <div aria-live="polite">
+        <p id="version" class="version">Buscando la última versión…</p>
+        <p id="detalle" class="suave"></p>
+        <a id="descargar" class="boton" hidden><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg><span>Descargar para Android</span></a>
+        <p id="iphone" class="suave" hidden>Ahora mismo Finvia solo funciona en Android. Queremos llevarla al iPhone más adelante.</p>
+        <div id="novedades" hidden>
+          <h3>Qué hay de nuevo</h3>
+          <div id="notas"></div>
+        </div>
+        <div id="anteriores" hidden>
+          <h3>Versiones anteriores</h3>
+          <ul id="lista"></ul>
+        </div>
+      </div>
+      <div>
+        <h3>Cómo instalarla</h3>
+    <ol>
+      <li>Pulsa <b>Descargar para Android</b> y abre el archivo cuando termine.</li>
+      <li>Si el móvil pide permiso para instalar aplicaciones desconocidas, pulsa <b>Ajustes</b>, activa el permiso y vuelve atrás.</li>
+      <li>Pulsa <b>Instalar</b>. Puede salir un aviso porque la app todavía no está en Google Play. Compruébalo antes de seguir: debe poner «Finvia».</li>
+      <li>Al terminar, vuelve a quitar ese permiso en los ajustes del móvil.</li>
+    </ol>
+    <details>
+      <summary>Tengo un Samsung y no me deja</summary>
+      <p>El <b>Bloqueo automático</b> impide instalar apps de fuera de la tienda. Está en Ajustes › Seguridad y privacidad › Bloqueo automático. Apágalo para instalar Finvia y vuelve a activarlo después.</p>
+    </details>
+    <details>
+      <summary>Ya la tengo y quiero actualizarla</summary>
+      <p>Haz una copia en Ajustes › Copias de seguridad, descarga la versión nueva e instálala encima. No desinstales la anterior: al desinstalarla se borran tus datos.</p>
+    </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <details class="cristal"><summary>¿Habrá versión para iPhone?</summary><p class="abierto">Es la idea, pero primero queremos que funcione bien en Android. Todavía no hay fecha.</p></details>
+    <details class="cristal"><summary>¿Qué pasa si pierdo o cambio de móvil?</summary><p class="abierto">Tus datos solo están en tu móvil, así que necesitas una copia guardada en otro sitio, por ejemplo en tu nube. En el móvil nuevo la importas con tu contraseña. Sin copia o sin contraseña no podemos recuperarlos.</p></details>
+    <details class="cristal"><summary>¿Por qué no está en Google Play?</summary><p class="abierto">Porque estamos en pruebas. Antes de publicarla queremos corregir los fallos que encontréis.</p></details>
+    <details class="cristal"><summary>¿Finvia mueve mi dinero?</summary><p class="abierto">No. Sirve para organizarte: no hace pagos, no se conecta con tu banco y no da consejos de inversión.</p></details>
+  </section>
+
+  <section id="opinar" class="cristal opinar">
+    <div>
+      <h2>Ayúdanos a mejorarla</h2>
+      <p>Si algo falla o no se entiende, queremos saberlo antes de publicarla. Dos frases bastan.</p>
+    </div>
+    <form id="opinion">
+      <fieldset>
+        <legend>¿Qué quieres contar?</legend>
+        <div class="opciones">
+          <label><input type="radio" name="tipo" value="Algo falla" checked><span>Algo falla</span></label>
+          <label><input type="radio" name="tipo" value="Tengo una idea"><span>Tengo una idea</span></label>
+          <label><input type="radio" name="tipo" value="Me gusta"><span>Me gusta</span></label>
+        </div>
+      </fieldset>
+      <label for="texto">Tu opinión</label>
+      <textarea id="texto" rows="5" required placeholder="Qué estabas haciendo, qué esperabas y qué pasó"></textarea>
+      <label for="usada">Versión que has probado</label>
+      <input id="usada" autocomplete="off" placeholder="La ves abajo del todo en Inicio">
+      <label for="movil">Tu móvil</label>
+      <input id="movil" autocomplete="off" placeholder="Por ejemplo, Samsung A54">
+      <button class="boton" type="submit">Enviar por WhatsApp</button>
+      <button class="boton segundo" type="button" id="copiar">Copiar el mensaje</button>
+      <p id="aviso" class="suave" role="status">Se abrirá WhatsApp con el mensaje escrito. Elige a la persona que te pasó este enlace. Puedes añadir una captura, pero tapa antes tus importes.</p>
+    </form>
+  </section>
+</main>
+<footer><p>Finvia · Versión de prueba. Los importes de las imágenes son inventados.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
