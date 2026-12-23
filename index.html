@@ -56,8 +56,8 @@
   </ul>
 
   <section id="video" class="cristal video">
-    <h2>Míralo en 34 segundos</h2>
-    <p>Apuntar un gasto, ponerle un tope y ver todo tu dinero junto. Sube el volumen.</p>
+    <h2>Míralo en 47 segundos</h2>
+    <p>Apuntar un gasto, ponerle un tope y ver todo tu dinero junto, en claro o en oscuro.</p>
     <div class="reproductor">
       <video id="pelicula" controls playsinline preload="none" poster="img/video-portada-claro.webp" width="1280" height="720" aria-label="Vídeo con música y textos en pantalla que enseña las funciones principales de Finvia"><source src="video.mp4" type="video/mp4"></video>
       <button id="reproducir" type="button" aria-label="Reproducir el vídeo" hidden><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
@@ -115,24 +115,35 @@
   <section id="planes" class="cristal planes">
     <h2>Empieza gratis</h2>
     <p>Durante las pruebas tienes todas las funciones sin pagar. Plus y Founder aún no se pueden contratar; estos son los precios previstos.</p>
-    <div class="columnas">
-      <article class="cristal">
-        <h3>Basic</h3>
-        <p class="precio">Gratis</p>
-        <ul class="marcas"><li>3 cuentas y 2 metas</li><li>Presu&shy;puestos e informes</li><li>Copias en el móvil</li></ul>
-      </article>
-      <article class="cristal">
-        <h3>Plus</h3>
-        <p class="precio">1,29 € <span>/ mes</span></p>
-        <ul class="marcas"><li>Todo sin límites</li><li>Copias en Drive/<wbr>OneDrive</li><li>Tickets y expor&shy;tación</li></ul>
-      </article>
-      <article class="cristal fundador">
-        <h3><span>Founder</span></h3>
-        <p class="precio">0,49 € <span>/ mes</span></p>
-        <ul class="marcas"><li>Todo lo de Plus</li><li>Para los 1.000 primeros</li><li>Mismo precio mientras sigas</li><li>Insignia numerada</li></ul>
-      </article>
+    <div class="tarifas">
+      <details class="plan">
+        <summary>
+          <span class="nombre">Basic</span>
+          <span class="precio">Gratis</span>
+          <span class="resumen">Para llevar tus cuentas al día</span>
+          <span class="anual"></span>
+        </summary>
+        <ul class="marcas"><li>3 cuentas y 2 metas de ahorro</li><li>12 categorías de gasto y 6 de ingreso</li><li>Presupuestos, deudas e inversiones</li><li>Informes y comparativas</li><li>Copias cifradas en el móvil, también automáticas</li><li>Importar extractos del banco (beta)</li><li>Modo claro y oscuro</li></ul>
+      </details>
+      <details class="plan">
+        <summary>
+          <span class="nombre">Plus</span>
+          <span class="precio">1,29 €<small> / mes</small></span>
+          <span class="resumen">Sin límites y con copias en la nube</span>
+          <span class="anual">o 11,99 € al año</span>
+        </summary>
+        <ul class="marcas"><li>Todo lo de Basic</li><li>Cuentas, metas y categorías sin límite</li><li>Copias automáticas en Drive u OneDrive</li><li>Fotos de tickets y facturas</li><li>Informe mensual en PDF y exportación a Excel</li><li>Etiquetas para agrupar gastos</li><li>Colores de la app y pantallas a tu gusto</li></ul>
+      </details>
+      <details class="plan fundador">
+        <summary>
+          <span class="nombre"><b>Founder</b></span>
+          <span class="precio">0,49 €<small> / mes</small></span>
+          <span class="resumen">Plus más barato para los primeros</span>
+          <span class="anual">o 4,99 € al año</span>
+        </summary>
+        <ul class="marcas"><li>Todo lo de Plus</li><li>Para los 1.000 primeros suscriptores</li><li>Mismo precio mientras sigas suscrito</li><li>Insignia Founder numerada</li></ul>
+      </details>
     </div>
-    <p class="suave centro">Con pago anual: Plus 11,99&nbsp;€ y Founder 4,99&nbsp;€.</p>
     <a class="boton centrado" href="#descarga"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg><span>Descargar Finvia</span></a>
     <p class="suave centro">Gratis. Versión de prueba para Android.</p>
   </section>

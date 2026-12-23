@@ -16,10 +16,9 @@
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: var(--fondo); }
 body { position: relative; margin: 0; color: var(--texto); font: 1rem/1.5 Inter, system-ui, sans-serif; overflow-wrap: break-word; }
-/* La seda de la portada se funde con el color liso; más abajo se repite en suave detrás de las tarjetas. */
-body::before, body::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; background: var(--seda) 78% 0 / cover no-repeat; }
-body::before { top: 0; height: 62rem; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
-body::after { bottom: 0; height: min(110rem, 55%); transform: scaleX(-1); opacity: .75; -webkit-mask: linear-gradient(transparent, #000 35%); mask: linear-gradient(transparent, #000 35%); }
+/* La seda no se mueve al deslizar. La cabecera lleva encima la misma imagen en el mismo sitio: tapa lo que pasa por debajo y no se nota. */
+body::before, .barra::before { content: ""; position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100lvh; background: var(--fondo) var(--seda) 78% 0 / cover no-repeat; }
+.barra::before { -webkit-mask: linear-gradient(#000 4.3rem, transparent 4.9rem); mask: linear-gradient(#000 4.3rem, transparent 4.9rem); pointer-events: none; }
 a { color: var(--acento); }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
@@ -104,16 +103,20 @@ details.cristal .icono { width: 1.7rem; height: 1.7rem; color: var(--acento); }
 dl.abierto { display: grid; gap: 1.1rem; }
 dt { color: var(--texto); font-weight: 650; }
 dd { margin: .2rem 0 0; }
-
-.columnas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-top: 1.2rem; }
-.columnas article { padding: 1.1rem .95rem; border-radius: 22px; }
-.precio { margin-top: .5rem; font-size: 1.75rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.15; white-space: nowrap; }
-.precio span { font-size: .85rem; font-weight: 550; letter-spacing: 0; }
-.columnas .marcas { font-size: .92rem; line-height: 1.35; }
-.columnas .marcas li { padding-left: 1.4rem; }
-.columnas .marcas li::before { left: .15rem; top: .12em; }
-.columnas .fundador { border: 1.5px solid var(--dorado); background: var(--crema); }
-.fundador h3 span { display: inline-block; margin: -.15rem 0 0 -.1rem; padding: .3rem .8rem; border-radius: 999px; background: var(--dorado); color: #1c160b; font-size: .95rem; }
+.tarifas { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; margin-top: 1.2rem; }
+.plan { border: 1px solid var(--canto); border-radius: 22px; background: var(--cristal); }
+.plan summary { position: relative; display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; align-items: baseline; padding: 1.05rem 3rem 1.05rem 1.15rem; border-radius: inherit; cursor: pointer; list-style: none; }
+.plan summary::-webkit-details-marker { display: none; }
+.plan summary::after { content: ""; position: absolute; right: 1.3rem; top: calc(50% - .45rem); width: .6rem; height: .6rem; border: solid currentColor; border-width: 0 2.2px 2.2px 0; rotate: 45deg; transition: rotate .2s; }
+.plan[open] summary::after { top: calc(50% - .15rem); rotate: 225deg; }
+.nombre { font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; }
+.precio { font-size: 1.45rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.15; text-align: right; white-space: nowrap; }
+.precio small { font-size: .82rem; font-weight: 550; letter-spacing: 0; }
+.resumen, .anual { align-self: start; color: var(--suave); font-size: .88rem; line-height: 1.35; }
+.anual { text-align: right; white-space: nowrap; }
+.plan .marcas { margin: 0; padding: .1rem 1.15rem 1.2rem; }
+.fundador { border: 1.5px solid var(--dorado); background: var(--crema); }
+.fundador b { display: inline-block; padding: .2rem .7rem; border-radius: 999px; background: var(--dorado); color: #1c160b; font-size: 1rem; }
 .fundador .marcas li::before { border-color: var(--oro); }
 .centrado { display: flex; max-width: 22rem; margin: 1.4rem auto 0; }
 .centro { margin-top: .7rem; text-align: center; }
@@ -155,11 +158,12 @@ footer { padding: 2rem 1.25rem calc(2.2rem + env(safe-area-inset-bottom)); text-
 
 @media (min-width: 40rem) {
   .cristal { padding: 1.75rem; }
-  .columnas article { padding: 1.35rem; }
   .acciones .boton { gap: .65rem; padding-inline: 1.6rem; font-size: 1rem; }
   .abierto { display: grid; grid-template-columns: 1fr 15rem; gap: 2rem; align-items: center; padding: .5rem 1.75rem 1.75rem; }
   .preguntas .abierto { display: block; padding-top: 0; }
   .abierto .pantalla { margin: 0; }
+  .plan .marcas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem 1.5rem; }
+  .plan .marcas li + li { margin-top: 0; }
   dl.abierto, .dos { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
 @media (min-width: 60rem) {
@@ -182,32 +186,6 @@ footer { padding: 2rem 1.25rem calc(2.2rem + env(safe-area-inset-bottom)); text-
   .funciones article .pantalla { aspect-ratio: 1 / 1.75; }
   .planes, .descarga, .opinar { padding: 2.25rem; }
   .opinar { grid-template-columns: 1fr 1.2fr; gap: 3rem; }
-  .fundador h3 span { margin-top: -.3rem; }
-}
-/* Las tres tarifas caben en fila en el móvil a cambio de márgenes y letra menores. */
-@media (max-width: 39.99rem) {
-  .planes { padding-inline: .7rem; }
-  .planes > :not(.columnas) { margin-inline: .5rem; }
-  .planes > .centrado { margin-inline: auto; }
-  .columnas { gap: .4rem; }
-  .columnas article { padding: .9rem .55rem; border-radius: 18px; }
-  .columnas h3 { font-size: .95rem; }
-  .fundador h3 span { padding: .2rem .55rem; font-size: .85rem; }
-  .precio { font-size: 1.35rem; }
-  .precio span { font-size: .75rem; }
-  .columnas .marcas { font-size: .8rem; }
-  .columnas .marcas li { padding-left: 1.05rem; }
-  .columnas .marcas li::before { left: .1rem; width: .33rem; height: .62rem; border-width: 0 2px 2px 0; }
-}
-@media (max-width: 27rem) {
-  .planes { padding-inline: .5rem; }
-  .planes > :not(.columnas) { margin-inline: .7rem; }
-  .columnas { gap: .3rem; }
-  .columnas article { padding-inline: .45rem; }
-  .precio { font-size: 1.15rem; }
-  .precio span { font-size: .7rem; }
-  .columnas .marcas { font-size: .77rem; }
-  .columnas .marcas li { padding-left: .95rem; }
 }
 /* Letra más junta en los móviles estrechos para que las tarjetas con pantalla respiren. */
 @media (max-width: 25rem) {
@@ -215,11 +193,11 @@ footer { padding: 2rem 1.25rem calc(2.2rem + env(safe-area-inset-bottom)); text-
   .funciones article p, .funciones .marcas { font-size: .94rem; }
 }
 @media (max-width: 22rem) {
-  .columnas { grid-template-columns: minmax(0, 1fr); }
-  .columnas article { padding-inline: .9rem; }
-  .precio { font-size: 1.5rem; }
-  .columnas .marcas { font-size: .92rem; }
-  .columnas .marcas li { padding-left: 1.2rem; }
+  .planes { padding-inline: .8rem; }
+  .plan summary { gap: .2rem .6rem; padding: .95rem 2.4rem .95rem .9rem; }
+  .plan summary::after { right: 1rem; }
+  .precio { font-size: 1.25rem; }
+  .resumen, .anual { font-size: .82rem; }
   .acciones .boton { gap: .4rem; padding-inline: .75rem; font-size: .85rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
