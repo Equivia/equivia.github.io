@@ -154,6 +154,7 @@ textarea { display: block; resize: vertical; }
 form .boton { width: 100%; margin-top: 1.2rem; }
 form .segundo { margin-top: .6rem; }
 #aviso { margin-top: .8rem; }
+footer p + p { margin-top: .35rem; }
 footer { padding: 2rem 1.25rem calc(2.2rem + env(safe-area-inset-bottom)); text-align: center; color: var(--suave); font-size: .9rem; }
 :focus-visible, .opciones input:focus-visible + span { outline: 3px solid var(--acento); outline-offset: 3px; }
 
