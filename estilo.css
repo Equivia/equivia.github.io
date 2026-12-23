@@ -1,15 +1,16 @@
 @font-face { font-family: Inter; src: url(inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
+  color-scheme: light;
   --fondo: #dfe9fd; --texto: #0a0d1c; --suave: #444a5e; --cristal: rgba(255,255,255,.46); --canto: rgba(255,255,255,.9);
   --campo: rgba(255,255,255,.7); --linea: #7f879c; --separa: rgba(70,95,170,.2); --acento: #2152ea; --sobre: #fff;
   --oro: #7a5a14; --dorado: #d9a441; --crema: rgba(255,250,236,.85); --marco: #14161c; --sombra: rgba(50,80,170,.16); --seda: url(img/fondo-claro.webp);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fondo: #0b1020; --texto: #fff; --suave: #b6bdd2; --cristal: rgba(120,145,220,.13); --canto: rgba(190,208,255,.2);
-    --campo: rgba(255,255,255,.07); --linea: #7f88a3; --separa: rgba(190,208,255,.18); --acento: #7f9bff; --sobre: #0a0d1c;
-    --oro: #e6bf74; --dorado: #d9a441; --crema: rgba(217,164,65,.1); --marco: #2a2e3a; --sombra: rgba(0,0,0,.35); --seda: url(img/fondo-oscuro.webp);
-  }
+/* El tema lo pone el script de la cabecera: el elegido con el botón o, si no se ha tocado, el del móvil. */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #0b1020; --texto: #fff; --suave: #b6bdd2; --cristal: rgba(120,145,220,.13); --canto: rgba(190,208,255,.2);
+  --campo: rgba(255,255,255,.07); --linea: #7f88a3; --separa: rgba(190,208,255,.18); --acento: #7f9bff; --sobre: #0a0d1c;
+  --oro: #e6bf74; --dorado: #d9a441; --crema: rgba(217,164,65,.1); --marco: #2a2e3a; --sombra: rgba(0,0,0,.35); --seda: url(img/fondo-oscuro.webp);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -39,8 +40,12 @@ main > * { min-width: 0; }
 .barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; width: min(68rem, 100% - 1.75rem); margin-inline: auto; padding: .7rem 0; }
 .marca { display: flex; align-items: center; gap: .65rem; color: inherit; font-weight: 700; font-size: 1.35rem; letter-spacing: -.02em; text-decoration: none; }
 .marca img { border-radius: 11px; }
+.mandos { display: flex; gap: .55rem; }
 .menu { position: relative; }
-.menu summary { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid var(--canto); border-radius: 15px; background: color-mix(in srgb, var(--fondo) 72%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); cursor: pointer; list-style: none; }
+.menu summary, .tema { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid var(--canto); border-radius: 15px; background: color-mix(in srgb, var(--fondo) 72%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); cursor: pointer; list-style: none; }
+.tema { padding: 0; color: inherit; }
+.tema .luna, [data-tema="oscuro"] .tema .sol { display: none; }
+[data-tema="oscuro"] .tema .luna { display: block; }
 .menu summary::-webkit-details-marker { display: none; }
 nav { position: absolute; right: 0; top: 3.4rem; display: grid; min-width: 13rem; padding: .5rem; border: 1px solid var(--canto); border-radius: 20px; background: color-mix(in srgb, var(--fondo) 94%, white 6%); box-shadow: 0 18px 44px var(--sombra); }
 nav a { padding: .7rem .9rem; border-radius: 13px; color: var(--texto); font-weight: 550; text-decoration: none; }
