@@ -100,14 +100,14 @@ dl.abierto { display: grid; gap: 1.1rem; }
 dt { color: var(--texto); font-weight: 650; }
 dd { margin: .2rem 0 0; }
 
-.columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-top: 1.2rem; }
+.columnas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-top: 1.2rem; }
 .columnas article { padding: 1.1rem .95rem; border-radius: 22px; }
 .precio { margin-top: .5rem; font-size: 1.75rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.15; white-space: nowrap; }
 .precio span { font-size: .85rem; font-weight: 550; letter-spacing: 0; }
 .columnas .marcas { font-size: .92rem; line-height: 1.35; }
 .columnas .marcas li { padding-left: 1.4rem; }
 .columnas .marcas li::before { left: .15rem; top: .12em; }
-.columnas .fundador { grid-column: 1 / -1; border: 1.5px solid var(--dorado); background: var(--crema); }
+.columnas .fundador { border: 1.5px solid var(--dorado); background: var(--crema); }
 .fundador h3 span { display: inline-block; margin: -.15rem 0 0 -.1rem; padding: .3rem .8rem; border-radius: 999px; background: var(--dorado); color: #1c160b; font-size: .95rem; }
 .fundador .marcas li::before { border-color: var(--oro); }
 .centrado { display: flex; max-width: 22rem; margin: 1.4rem auto 0; }
@@ -150,9 +150,7 @@ footer { padding: 2rem 1.25rem calc(2.2rem + env(safe-area-inset-bottom)); text-
 
 @media (min-width: 40rem) {
   .cristal { padding: 1.75rem; }
-  .columnas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .columnas article { padding: 1.35rem; }
-  .columnas .fundador { grid-column: auto; }
   .acciones .boton { gap: .65rem; padding-inline: 1.6rem; font-size: 1rem; }
   .abierto { display: grid; grid-template-columns: 1fr 15rem; gap: 2rem; align-items: center; padding: .5rem 1.75rem 1.75rem; }
   .preguntas .abierto { display: block; padding-top: 0; }
@@ -181,6 +179,31 @@ footer { padding: 2rem 1.25rem calc(2.2rem + env(safe-area-inset-bottom)); text-
   .opinar { grid-template-columns: 1fr 1.2fr; gap: 3rem; }
   .fundador h3 span { margin-top: -.3rem; }
 }
+/* Las tres tarifas caben en fila en el móvil a cambio de márgenes y letra menores. */
+@media (max-width: 39.99rem) {
+  .planes { padding-inline: .7rem; }
+  .planes > :not(.columnas) { margin-inline: .5rem; }
+  .planes > .centrado { margin-inline: auto; }
+  .columnas { gap: .4rem; }
+  .columnas article { padding: .9rem .55rem; border-radius: 18px; }
+  .columnas h3 { font-size: .95rem; }
+  .fundador h3 span { padding: .2rem .55rem; font-size: .85rem; }
+  .precio { font-size: 1.35rem; }
+  .precio span { font-size: .75rem; }
+  .columnas .marcas { font-size: .8rem; }
+  .columnas .marcas li { padding-left: 1.05rem; }
+  .columnas .marcas li::before { left: .1rem; width: .33rem; height: .62rem; border-width: 0 2px 2px 0; }
+}
+@media (max-width: 27rem) {
+  .planes { padding-inline: .5rem; }
+  .planes > :not(.columnas) { margin-inline: .7rem; }
+  .columnas { gap: .3rem; }
+  .columnas article { padding-inline: .45rem; }
+  .precio { font-size: 1.15rem; }
+  .precio span { font-size: .7rem; }
+  .columnas .marcas { font-size: .77rem; }
+  .columnas .marcas li { padding-left: .95rem; }
+}
 /* Letra más junta en los móviles estrechos para que las tarjetas con pantalla respiren. */
 @media (max-width: 25rem) {
   .funciones article { padding-inline: 1.1rem; gap: .8rem; }
@@ -188,6 +211,10 @@ footer { padding: 2rem 1.25rem calc(2.2rem + env(safe-area-inset-bottom)); text-
 }
 @media (max-width: 22rem) {
   .columnas { grid-template-columns: minmax(0, 1fr); }
+  .columnas article { padding-inline: .9rem; }
+  .precio { font-size: 1.5rem; }
+  .columnas .marcas { font-size: .92rem; }
+  .columnas .marcas li { padding-left: 1.2rem; }
   .acciones .boton { gap: .4rem; padding-inline: .75rem; font-size: .85rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
