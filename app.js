@@ -2,7 +2,7 @@
 // Para publicar una nueva basta con crear una Release con el APK. Ver docs/WEB.md.
 const enGitHub = location.hostname.endsWith('.github.io');
 const usuario = enGitHub ? location.hostname.split('.')[0] : 'Equivia';
-// En <cuenta>.github.io/finvia/ el repositorio va en la ruta; en <cuenta>.github.io/ se llama como el propio dominio.
+// En <cuenta>.github.io/<repositorio>/ el repositorio va en la ruta; en <cuenta>.github.io/ se llama como el propio dominio.
 const repositorio = enGitHub ? location.pathname.split('/')[1] || location.hostname : 'equivia.github.io';
 const $ = id => document.getElementById(id);
 
@@ -68,7 +68,7 @@ async function cargarVersiones() {
 
 function mensaje() {
   const tipo = document.querySelector('[name=tipo]:checked').value;
-  const lineas = [`Finvia · ${tipo}`, '', $('texto').value.trim(), ''];
+  const lineas = [`Equivia · ${tipo}`, '', $('texto').value.trim(), ''];
   if ($('usada').value.trim()) lineas.push(`Versión: ${$('usada').value.trim()}`);
   if ($('movil').value.trim()) lineas.push(`Móvil: ${$('movil').value.trim()}`);
   return lineas.join('\n').trim();

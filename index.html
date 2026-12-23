@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Quitar esta línea al lanzar la app: mientras esté en pruebas, la web no sale en los buscadores. -->
 <meta name="robots" content="noindex, nofollow">
-<title>Finvia · Tus finanzas. Solo tuyas.</title>
+<title>Equivia · Tus finanzas. Solo tuyas.</title>
 <meta name="description" content="Controla gastos, presupuestos, ahorro y deudas desde el móvil. Sin registro, sin anuncios y sin conectar tu banco.">
-<meta property="og:title" content="Finvia · Tus finanzas. Solo tuyas.">
+<meta property="og:title" content="Equivia · Tus finanzas. Solo tuyas.">
 <meta property="og:description" content="Controla gastos, presupuestos y ahorro. Sin registro, sin anuncios y sin conectar tu banco.">
 <link rel="icon" href="icono.png">
 <meta name="theme-color" content="#f7f7f5">
@@ -16,7 +16,7 @@
 (() => {
   let tema;
   try { tema = localStorage.getItem('tema'); } catch { /* Navegación privada o almacenamiento bloqueado. */ }
-  document.documentElement.dataset.tema = tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+  document.documentElement.dataset.tema = tema || 'claro';
 })();
 </script>
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +24,7 @@
 </head>
 <body>
 <header class="barra">
-  <a class="marca" href="#inicio"><img src="icono.png" alt="" width="40" height="40">Finvia</a>
+  <a class="marca" href="#inicio"><img src="icono.png" alt="" width="40" height="40">Equivia</a>
   <div class="mandos">
   <button id="tema" class="tema" type="button"><svg class="icono sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icono luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg></button>
   <details class="menu">
@@ -38,14 +38,14 @@
     <div class="titular">
       <p class="pastilla"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M10 20V9M15 20V5M20 20v-9" stroke-width="3"/></svg>Gestión financiera personal</p>
       <h1>Tus finanzas. Solo&nbsp;tuyas.</h1>
-      <p class="entrada">Finvia te dice cuánto tienes, en qué se va y cuánto te quedará a fin de mes. Sin registro, sin anuncios y sin conectar tu banco.</p>
+      <p class="entrada">Equivia te dice cuánto tienes, en qué se va y cuánto te quedará a fin de mes. Sin registro, sin anuncios y sin conectar tu banco.</p>
     </div>
     <div class="acciones">
       <a class="boton" href="#descarga"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg><span>Descargar para&nbsp;Android</span></a>
       <a class="boton segundo" href="#video"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Ver el vídeo</span></a>
       <p class="suave">Gratis. Versión de prueba para Android.</p>
     </div>
-    <picture class="pantalla"><source srcset="img/inicio-oscuro.webp" media="(prefers-color-scheme: dark)"><img src="img/inicio-claro.webp" alt="Pantalla de inicio de Finvia con el saldo actual, el previsto a fin de mes y el resumen de ingresos y gastos" width="720" height="1561"></picture>
+    <picture class="pantalla"><source srcset="img/inicio-oscuro.webp" media="not all"><img src="img/inicio-claro.webp" alt="Pantalla de inicio de Equivia con el saldo actual, el previsto a fin de mes y el resumen de ingresos y gastos" width="720" height="1561"></picture>
   </section>
 
   <ul class="cristal garantias">
@@ -59,7 +59,7 @@
     <h2>Míralo en 47 segundos</h2>
     <p>Apuntar un gasto, ponerle un tope y ver todo tu dinero junto, en claro o en oscuro.</p>
     <div class="reproductor">
-      <video id="pelicula" controls playsinline preload="none" poster="img/video-portada-claro.webp" width="1280" height="720" aria-label="Vídeo con música y textos en pantalla que enseña las funciones principales de Finvia"><source src="video.mp4" type="video/mp4"></video>
+      <video id="pelicula" controls playsinline preload="none" poster="img/video-portada-claro.webp" width="1280" height="720" aria-label="Vídeo con música y textos en pantalla que enseña las funciones principales de Equivia"><source src="video.mp4" type="video/mp4"></video>
       <button id="reproducir" type="button" aria-label="Reproducir el vídeo" hidden><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
     </div>
   </section>
@@ -71,7 +71,7 @@
         <p>Apunta un gasto en segundos y deja programados el alquiler, los recibos y la nómina.</p>
         <ul class="marcas"><li>Saldo previsto a fin de mes</li><li>Pagos mensuales y a plazos</li><li>Aviso si una cuenta va a quedarse en negativo</li></ul>
       </div>
-      <picture class="pantalla"><source srcset="img/guardado-oscuro.webp" media="(prefers-color-scheme: dark)"><img src="img/guardado-claro.webp" alt="Agenda de Finvia con los gastos de hoy y los pagos de los próximos días" width="720" height="1561" loading="lazy"></picture>
+      <picture class="pantalla"><source srcset="img/guardado-oscuro.webp" media="not all"><img src="img/guardado-claro.webp" alt="Agenda de Equivia con los gastos de hoy y los pagos de los próximos días" width="720" height="1561" loading="lazy"></picture>
     </article>
     <article class="cristal alreves">
       <div>
@@ -79,16 +79,16 @@
         <p>Decide cuánto quieres gastar en comida, ocio o compras y mira lo que te queda.</p>
         <ul class="marcas"><li>Avisos al llegar al 80 % y al 100 %</li><li>Comparación con el mes anterior</li><li>Informes de cada mes</li></ul>
       </div>
-      <picture class="pantalla"><source srcset="img/presupuestos-oscuro.webp" media="(prefers-color-scheme: dark)"><img src="img/presupuestos-claro.webp" alt="Presupuestos de Finvia por categoría con lo gastado y lo que queda" width="720" height="1561" loading="lazy"></picture>
+      <picture class="pantalla"><source srcset="img/presupuestos-oscuro.webp" media="not all"><img src="img/presupuestos-claro.webp" alt="Presupuestos de Equivia por categoría con lo gastado y lo que queda" width="720" height="1561" loading="lazy"></picture>
     </article>
     <details class="cristal">
       <summary><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="3.5"/><path d="m11 13 9-9m-3.5 0H20v3.5"/></svg>Ahorras con un plan</summary>
       <div class="abierto">
         <div>
-          <p>Pon un objetivo y una fecha. Finvia calcula cuánto tienes que apartar cada mes.</p>
+          <p>Pon un objetivo y una fecha. Equivia calcula cuánto tienes que apartar cada mes.</p>
           <ul class="marcas"><li>Metas con su progreso</li><li>Retos, como el de las 52 semanas</li></ul>
         </div>
-        <picture class="pantalla"><source srcset="img/metas-oscuro.webp" media="(prefers-color-scheme: dark)"><img src="img/metas-claro.webp" alt="Metas de ahorro de Finvia con el progreso de un viaje y un colchón de emergencia" width="720" height="1561" loading="lazy"></picture>
+        <picture class="pantalla"><source srcset="img/metas-oscuro.webp" media="not all"><img src="img/metas-claro.webp" alt="Metas de ahorro de Equivia con el progreso de un viaje y un colchón de emergencia" width="720" height="1561" loading="lazy"></picture>
       </div>
     </details>
     <details class="cristal">
@@ -98,14 +98,14 @@
           <p>Cuentas, efectivo, deudas y fondos en la misma app, aunque sean de bancos distintos.</p>
           <ul class="marcas"><li>Lo que debes y lo que te deben</li><li>Fondos con su ganancia, que actualizas a mano</li><li>Importación de extractos del banco (beta)</li></ul>
         </div>
-        <picture class="pantalla"><source srcset="img/inversiones-oscuro.webp" media="(prefers-color-scheme: dark)"><img src="img/inversiones-claro.webp" alt="Pantalla de inversiones de Finvia con el valor de dos fondos y su ganancia" width="720" height="1561" loading="lazy"></picture>
+        <picture class="pantalla"><source srcset="img/inversiones-oscuro.webp" media="not all"><img src="img/inversiones-claro.webp" alt="Pantalla de inversiones de Equivia con el valor de dos fondos y su ganancia" width="720" height="1561" loading="lazy"></picture>
       </div>
     </details>
     <details class="cristal" id="privacidad">
       <summary><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Lo que apuntas se queda en tu móvil</summary>
       <dl class="abierto">
         <div><dt>Sin cuenta ni registro</dt><dd>Abres la app y empiezas. No te pedimos el correo ni el teléfono.</dd></div>
-        <div><dt>Sin conectar tu banco</dt><dd>Finvia nunca te pide las claves. Apuntas tú los movimientos o importas un extracto.</dd></div>
+        <div><dt>Sin conectar tu banco</dt><dd>Equivia nunca te pide las claves. Apuntas tú los movimientos o importas un extracto.</dd></div>
         <div><dt>Sin anuncios ni rastreadores</dt><dd>La app no analiza lo que haces ni vende tus datos.</dd></div>
         <div><dt>Cifrado para todos</dt><dd>Tus finanzas y tus copias van cifradas también en el plan gratuito. Puedes bloquear la app con PIN o huella.</dd></div>
       </dl>
@@ -144,18 +144,18 @@
         <ul class="marcas"><li>Todo lo de Plus</li><li>Para los 1.000 primeros suscriptores</li><li>Mismo precio mientras sigas suscrito</li><li>Insignia Founder numerada</li></ul>
       </details>
     </div>
-    <a class="boton centrado" href="#descarga"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg><span>Descargar Finvia</span></a>
+    <a class="boton centrado" href="#descarga"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg><span>Descargar Equivia</span></a>
     <p class="suave centro">Gratis. Versión de prueba para Android.</p>
   </section>
 
   <section id="descarga" class="cristal descarga">
-    <h2>Descarga Finvia</h2>
+    <h2>Descarga Equivia</h2>
     <div class="dos">
       <div aria-live="polite">
         <p id="version" class="version">Buscando la última versión…</p>
         <p id="detalle" class="suave"></p>
         <a id="descargar" class="boton" hidden><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg><span>Descargar para Android</span></a>
-        <p id="iphone" class="suave" hidden>Ahora mismo Finvia solo funciona en Android. Queremos llevarla al iPhone más adelante.</p>
+        <p id="iphone" class="suave" hidden>Ahora mismo Equivia solo funciona en Android. Queremos llevarla al iPhone más adelante.</p>
         <div id="novedades" hidden>
           <h3>Qué hay de nuevo</h3>
           <div id="notas"></div>
@@ -170,12 +170,12 @@
     <ol>
       <li>Pulsa <b>Descargar para Android</b> y abre el archivo cuando termine.</li>
       <li>Si el móvil pide permiso para instalar aplicaciones desconocidas, pulsa <b>Ajustes</b>, activa el permiso y vuelve atrás.</li>
-      <li>Pulsa <b>Instalar</b>. Puede salir un aviso porque la app todavía no está en Google Play. Compruébalo antes de seguir: debe poner «Finvia».</li>
+      <li>Pulsa <b>Instalar</b>. Puede salir un aviso porque la app todavía no está en Google Play. Compruébalo antes de seguir: debe poner «Equivia».</li>
       <li>Al terminar, vuelve a quitar ese permiso en los ajustes del móvil.</li>
     </ol>
     <details>
       <summary>Tengo un Samsung y no me deja</summary>
-      <p>El <b>Bloqueo automático</b> impide instalar apps de fuera de la tienda. Está en Ajustes › Seguridad y privacidad › Bloqueo automático. Apágalo para instalar Finvia y vuelve a activarlo después.</p>
+      <p>El <b>Bloqueo automático</b> impide instalar apps de fuera de la tienda. Está en Ajustes › Seguridad y privacidad › Bloqueo automático. Apágalo para instalar Equivia y vuelve a activarlo después.</p>
     </details>
     <details>
       <summary>Ya la tengo y quiero actualizarla</summary>
@@ -190,7 +190,7 @@
     <details class="cristal"><summary>¿Habrá versión para iPhone?</summary><p class="abierto">Es la idea, pero primero queremos que funcione bien en Android. Todavía no hay fecha.</p></details>
     <details class="cristal"><summary>¿Qué pasa si pierdo o cambio de móvil?</summary><p class="abierto">Tus datos solo están en tu móvil, así que necesitas una copia guardada en otro sitio, por ejemplo en tu nube. En el móvil nuevo la importas con tu contraseña. Sin copia o sin contraseña no podemos recuperarlos.</p></details>
     <details class="cristal"><summary>¿Por qué no está en Google Play?</summary><p class="abierto">Porque estamos en pruebas. Antes de publicarla queremos corregir los fallos que encontréis.</p></details>
-    <details class="cristal"><summary>¿Finvia mueve mi dinero?</summary><p class="abierto">No. Sirve para organizarte: no hace pagos, no se conecta con tu banco y no da consejos de inversión.</p></details>
+    <details class="cristal"><summary>¿Equivia mueve mi dinero?</summary><p class="abierto">No. Sirve para organizarte: no hace pagos, no se conecta con tu banco y no da consejos de inversión.</p></details>
   </section>
 
   <section id="opinar" class="cristal opinar">
@@ -220,7 +220,7 @@
   </section>
 </main>
 <footer>
-  <p>Finvia · Versión de prueba</p>
+  <p>Equivia · Versión de prueba</p>
   <p>El nombre y el logotipo son temporales. Por ahora no se comercializa ningún servicio.</p>
   <p>Los importes de las imágenes son inventados.</p>
 </footer>

@@ -1,3 +1,3 @@
-# Finvia
+# Equivia
 
-Web de Finvia y descarga de la versión de prueba para Android: https://equivia.github.io/
+Web de Equivia y descarga de la versión de prueba para Android: https://equivia.github.io/

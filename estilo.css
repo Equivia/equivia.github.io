@@ -6,7 +6,7 @@
   --campo: rgba(255,255,255,.7); --linea: #80848c; --separa: rgba(17,18,20,.13); --acento: #2f5bea; --sobre: #fff;
   --oro: #7a5a14; --dorado: #d9a441; --crema: rgba(255,250,236,.8); --marco: #14161c; --sombra: rgba(40,50,90,.16); --manchas: url(img/fondo-claro.svg);
 }
-/* El tema lo pone el script de la cabecera: el elegido con el botón o, si no se ha tocado, el del móvil. */
+/* El tema lo pone el script de la cabecera: claro, salvo que se haya elegido el oscuro con el botón. */
 :root[data-tema="oscuro"] {
   color-scheme: dark;
   --fondo: #0f1012; --texto: #f3f3f1; --suave: #c9cad0; --cristal: rgba(40,42,52,.48); --canto: rgba(255,255,255,.14);
