@@ -2,7 +2,8 @@
 // Para publicar una nueva basta con crear una Release con el APK. Ver docs/WEB.md.
 const enGitHub = location.hostname.endsWith('.github.io');
 const usuario = enGitHub ? location.hostname.split('.')[0] : 'zGxsGxs';
-const repositorio = (enGitHub && location.pathname.split('/')[1]) || 'finvia';
+// En <cuenta>.github.io/finvia/ el repositorio va en la ruta; en <cuenta>.github.io/ se llama como el propio dominio.
+const repositorio = enGitHub ? location.pathname.split('/')[1] || location.hostname : 'finvia';
 const $ = id => document.getElementById(id);
 
 const fecha = iso => new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
