@@ -95,7 +95,7 @@ function ponerTema(tema) {
   document.documentElement.dataset.tema = tema;
   document.querySelectorAll('picture source').forEach(s => { s.media = oscuro ? 'all' : 'not all'; });
   $('pelicula').poster = `img/video-portada-${tema}.webp`;
-  document.querySelector('meta[name=theme-color]').content = oscuro ? '#0b1020' : '#dfe9fd';
+  document.querySelector('meta[name=theme-color]').content = oscuro ? '#0f1012' : '#f7f7f5';
   $('tema').setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
 }
 ponerTema(document.documentElement.dataset.tema);

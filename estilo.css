@@ -1,23 +1,24 @@
 @font-face { font-family: Inter; src: url(inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Colores de la app: LIGHT y DARK de src/components/finance-ui/palette.ts. Las manchas del fondo son las de glass.tsx. */
 :root {
   color-scheme: light;
-  --fondo: #dfe9fd; --texto: #0a0d1c; --suave: #444a5e; --cristal: rgba(255,255,255,.46); --canto: rgba(255,255,255,.9);
-  --campo: rgba(255,255,255,.7); --linea: #7f879c; --separa: rgba(70,95,170,.2); --acento: #2152ea; --sobre: #fff;
-  --oro: #7a5a14; --dorado: #d9a441; --crema: rgba(255,250,236,.85); --marco: #14161c; --sombra: rgba(50,80,170,.16); --seda: url(img/fondo-claro.webp);
+  --fondo: #f7f7f5; --texto: #111214; --suave: #3f4248; --cristal: rgba(255,255,255,.55); --canto: rgba(255,255,255,.95);
+  --campo: rgba(255,255,255,.7); --linea: #80848c; --separa: rgba(17,18,20,.13); --acento: #2f5bea; --sobre: #fff;
+  --oro: #7a5a14; --dorado: #d9a441; --crema: rgba(255,250,236,.8); --marco: #14161c; --sombra: rgba(40,50,90,.16); --manchas: url(img/fondo-claro.svg);
 }
 /* El tema lo pone el script de la cabecera: el elegido con el botón o, si no se ha tocado, el del móvil. */
 :root[data-tema="oscuro"] {
   color-scheme: dark;
-  --fondo: #0b1020; --texto: #fff; --suave: #b6bdd2; --cristal: rgba(120,145,220,.13); --canto: rgba(190,208,255,.2);
-  --campo: rgba(255,255,255,.07); --linea: #7f88a3; --separa: rgba(190,208,255,.18); --acento: #7f9bff; --sobre: #0a0d1c;
-  --oro: #e6bf74; --dorado: #d9a441; --crema: rgba(217,164,65,.1); --marco: #2a2e3a; --sombra: rgba(0,0,0,.35); --seda: url(img/fondo-oscuro.webp);
+  --fondo: #0f1012; --texto: #f3f3f1; --suave: #c9cad0; --cristal: rgba(40,42,52,.48); --canto: rgba(255,255,255,.14);
+  --campo: rgba(255,255,255,.07); --linea: #8a8d95; --separa: rgba(255,255,255,.14); --acento: #6f8dff; --sobre: #0f1012;
+  --oro: #e6bf74; --dorado: #d9a441; --crema: rgba(217,164,65,.1); --marco: #2a2c30; --sombra: rgba(0,0,0,.35); --manchas: url(img/fondo-oscuro.svg);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: var(--fondo); }
 body { position: relative; margin: 0; color: var(--texto); font: 1rem/1.5 Inter, system-ui, sans-serif; overflow-wrap: break-word; }
-/* La seda no se mueve al deslizar. La cabecera lleva encima la misma imagen en el mismo sitio: tapa lo que pasa por debajo y no se nota. */
-body::before, .barra::before { content: ""; position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100lvh; background: var(--fondo) var(--seda) 78% 0 / cover no-repeat; }
+/* El fondo no se mueve al deslizar, como en la app. La cabecera lleva encima la misma imagen en el mismo sitio: tapa lo que pasa por debajo y no se nota. */
+body::before, .barra::before { content: ""; position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100lvh; background: var(--fondo) var(--manchas) 0 0 / 100% 100% no-repeat; }
 .barra::before { clip-path: inset(0 0 calc(100% - 4.4rem)); pointer-events: none; }
 a { color: var(--acento); }
 h1, h2, h3, p { margin: 0; }
