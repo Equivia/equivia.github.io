@@ -18,7 +18,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: var(--fo
 body { position: relative; margin: 0; color: var(--texto); font: 1rem/1.5 Inter, system-ui, sans-serif; overflow-wrap: break-word; }
 /* La seda no se mueve al deslizar. La cabecera lleva encima la misma imagen en el mismo sitio: tapa lo que pasa por debajo y no se nota. */
 body::before, .barra::before { content: ""; position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100lvh; background: var(--fondo) var(--seda) 78% 0 / cover no-repeat; }
-.barra::before { -webkit-mask: linear-gradient(#000 4.3rem, transparent 4.9rem); mask: linear-gradient(#000 4.3rem, transparent 4.9rem); pointer-events: none; }
+.barra::before { clip-path: inset(0 0 calc(100% - 4.4rem)); pointer-events: none; }
 a { color: var(--acento); }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
@@ -32,7 +32,7 @@ main { display: grid; gap: 1rem; width: min(68rem, 100% - 1.75rem); margin-inlin
 main > * { min-width: 0; }
 .cristal {
   min-width: 0; padding: 1.35rem; border: 1px solid var(--canto); border-radius: 26px; background: var(--cristal);
-  box-shadow: 0 10px 34px var(--sombra), inset 0 1px 0 var(--canto);
+  box-shadow: inset 0 1px 0 var(--canto);
 }
 .cristal .cristal { box-shadow: none; }
 
